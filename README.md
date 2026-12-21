@@ -2,6 +2,14 @@
 
 A personal dashboard for your job hunt: applications and responses, study hours and what's left, and mock interviews with a schedule. It has a login, stores everything in a single SQLite file, and runs on your PC or on Render.
 
+### 🚀 Live Demo
+
+👉 **[Try the JOB_BUDDY](### 🚀 Live Demo
+
+👉 **[Try the Enterprise AI Knowledge Assistant](https://enterprise-gpt-prk1.onrender.com)**
+)**
+
+
 ## Features
 
 - **Login**: create an account, sign in, change your password, and log out. Each account sees only its own data.
