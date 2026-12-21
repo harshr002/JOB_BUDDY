@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Search Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Login / register -->
+  <div id="auth" class="auth hidden">
+    <form id="authForm" class="card auth-card">
+      <h1>🎯 Job Search Tracker</h1>
+      <p class="muted" id="authHint">Sign in to your tracker</p>
+      <label>Username
+        <input name="username" autocomplete="username" required minlength="3" maxlength="32">
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" required minlength="8">
+      </label>
+      <button class="btn primary" id="authSubmit" type="submit">Sign in</button>
+      <button class="btn link" id="authToggle" type="button">Create an account</button>
+      <div id="authError" class="error"></div>
+    </form>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">🎯 Job Search Tracker</div>
+      <nav id="tabs">
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="applications">Applications</button>
+        <button class="tab" data-tab="study">Study</button>
+        <button class="tab" data-tab="mocks">Mock interviews</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </nav>
+      <div class="user">
+        <span id="whoami"></span>
+        <button id="logoutBtn" class="btn small" data-action="logout">Log out</button>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
+
+  <!-- Shared form modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button id="modalClose" class="btn small" type="button">✕</button>
+      </div>
+      <form id="modalForm">
+        <div id="modalFields"></div>
+        <div id="modalError" class="error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="modalCancel">Cancel</button>
+          <button type="submit" class="btn primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: job-tracker
+    runtime: python
+    plan: starter            # persistent disks need a paid plan
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY
+        generateValue: true   # Render creates a random secret for you
+      - key: DATA_DIR
+        value: /var/data      # where the SQLite database lives (on the disk below)
+      - key: COOKIE_SECURE
+        value: "1"            # Render serves HTTPS, so cookies may be secure
+      - key: ALLOW_REGISTRATION
+        value: "1"            # set to "0" after you create your account
+    disk:
+      name: tracker-data
+      mountPath: /var/data
+      sizeGB: 1
